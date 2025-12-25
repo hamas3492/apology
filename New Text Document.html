@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>🥺 Cute Sorry</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ffe6f1, #fff6cc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    color: #333;
+    user-select: none;
+  }
+  .container {
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(255, 94, 153, 0.3);
+    max-width: 350px;
+    text-align: center;
+    position: relative;
+  }
+  h1 {
+    color: #ff5e99;
+    margin-bottom: 15px;
+  }
+  p.message {
+    font-size: 1.1rem;
+    margin: 15px 0;
+    min-height: 70px;
+  }
+  button {
+    background: #ff5e99;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    padding: 12px 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 0 8px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  button:hover {
+    background: #ff3a75;
+  }
+  button.hmm {
+    background: #eee;
+    color: #666;
+  }
+  button.hmm:hover {
+    background: #ddd;
+  }
+  /* Hearts rain */
+  .heart {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(45deg);
+    left: 50%;
+    top: 50%;
+    animation: fall 2s linear forwards;
+    opacity: 0.8;
+    z-index: 9999;
+  }
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+  }
+  .heart::before {
+    top: -10px;
+    left: 0;
+  }
+  .heart::after {
+    left: 10px;
+    top: 0;
+  }
+  @keyframes fall {
+    to {
+      transform: translateY(600px) rotate(45deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>I'm Sorry 🥺</h1>
+  <p class="message" id="msg">I didn't mean to upset you. Please forgive me! 💖🐻</p>
+  <div>
+    <button id="forgiveBtn">Forgive Me 🫶</button>
+    <button class="hmm" id="hmmBtn">Hmm… 😏</button>
+  </div>
+</div>
+
+<script>
+  const msg = document.getElementById('msg');
+  const forgiveBtn = document.getElementById('forgiveBtn');
+  const hmmBtn = document.getElementById('hmmBtn');
+
+  const forgiveMessages = [
+    "Thank you! You're the best! 💕",
+    "Yay! You made me so happy! 🥰",
+    "You’re very amazing! 🐻💖",
+    "I promise nexxt khayal karu ga! 😊"
+  ];
+  let forgiveIndex = 0;
+
+  const hmmMessages = [
+    "Hmm... ese mat karen plijjj ☹",
+    "chaliye ab maan bhi jayiye? 😜",
+    "Allah ji pliz sorry ..! 🤗",
+    "chalen ji ab to maan jayn itna bhi kia gussa! 😉"
+  ];
+  let hmmIndex = 0;
+
+  forgiveBtn.addEventListener('click', () => {
+    msg.textContent = forgiveMessages[forgiveIndex];
+    forgiveIndex = (forgiveIndex + 1) % forgiveMessages.length;
+    rainHearts();
+  });
+
+  hmmBtn.addEventListener('click', () => {
+    msg.textContent = hmmMessages[hmmIndex];
+    hmmIndex = (hmmIndex + 1) % hmmMessages.length;
+  });
+
+  function rainHearts() {
+    for(let i=0; i<15; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (1 + Math.random() * 1.5) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 2500);
+    }
+  }
+</script>
+
+</body>
+</html>
